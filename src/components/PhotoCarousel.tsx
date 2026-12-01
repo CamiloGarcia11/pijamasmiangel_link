@@ -60,7 +60,7 @@ export default function PhotoCarousel() {
     if (isPaused) return;
     const timer = setInterval(() => {
       nextSlide();
-    }, 4000);
+    }, 4500);
     return () => clearInterval(timer);
   }, [isPaused, nextSlide]);
 
@@ -68,19 +68,16 @@ export default function PhotoCarousel() {
 
   const slideVariants = {
     enter: (dir: number) => ({
-      x: dir > 0 ? 80 : -80,
+      x: dir > 0 ? 60 : -60,
       opacity: 0,
-      scale: 0.96,
     }),
     center: {
       x: 0,
       opacity: 1,
-      scale: 1,
     },
     exit: (dir: number) => ({
-      x: dir > 0 ? -80 : 80,
+      x: dir > 0 ? -60 : 60,
       opacity: 0,
-      scale: 0.96,
     }),
   };
 
@@ -92,9 +89,8 @@ export default function PhotoCarousel() {
       onTouchStart={() => setIsPaused(true)}
       onTouchEnd={() => setIsPaused(false)}
     >
-      {/* Outer Aesthetic Frame */}
-      <div className="relative w-full h-[290px] sm:h-[320px] rounded-3xl bg-white border-2 border-brand-charcoal shadow-[0_7px_0_#1E1E1E] overflow-hidden group">
-        {/* Animated Slide Content */}
+      {/* Refined Frame matching Link_encargos card aesthetic */}
+      <div className="relative w-full h-[250px] sm:h-[280px] rounded-2xl bg-white border border-brand-charcoal/12 shadow-[0_4px_16px_-4px_rgba(30,30,30,0.08)] overflow-hidden group">
         <AnimatePresence initial={false} custom={direction}>
           <motion.div
             key={currentSlide.id}
@@ -103,7 +99,7 @@ export default function PhotoCarousel() {
             initial="enter"
             animate="center"
             exit="exit"
-            transition={{ duration: 0.5, ease: "easeInOut" }}
+            transition={{ duration: 0.45, ease: "easeInOut" }}
             className="absolute inset-0 w-full h-full"
           >
             <Image
@@ -116,26 +112,26 @@ export default function PhotoCarousel() {
             />
 
             {/* Gradient Overlay for Text Readability */}
-            <div className="absolute inset-0 bg-gradient-to-t from-brand-charcoal/85 via-brand-charcoal/20 to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-brand-charcoal/80 via-brand-charcoal/15 to-transparent pointer-events-none" />
 
-            {/* Top Cutie Ribbon Badge */}
-            <div className="absolute top-3.5 left-3.5 z-10 flex items-center gap-1.5">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md border-[1.5px] border-brand-charcoal text-[11px] font-sans font-extrabold uppercase tracking-wider text-brand-charcoal shadow-[0_2px_0_#1E1E1E]">
+            {/* Top Tag Badge */}
+            <div className="absolute top-3 left-3 z-10 flex items-center gap-1.5">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-md border border-brand-charcoal/10 text-[10px] font-sans font-bold uppercase tracking-wider text-brand-charcoal shadow-xs">
                 <span>{currentSlide.badgeEmoji}</span>
                 <span>{currentSlide.tag}</span>
               </span>
             </div>
 
             {/* Bottom Caption */}
-            <div className="absolute bottom-4 left-4 right-4 z-10 text-left">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-brand-pink/90 border border-brand-charcoal/30 text-[10px] font-sans font-bold uppercase tracking-wider text-brand-charcoal mb-1">
-                <Sparkles className="w-3 h-3 text-amber-500 fill-amber-400" />
+            <div className="absolute bottom-3.5 left-4 right-4 z-10 text-left">
+              <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-brand-pink/90 text-[9.5px] font-sans font-bold uppercase tracking-wider text-brand-charcoal mb-1">
+                <Sparkles className="w-2.5 h-2.5 text-brand-foliage" />
                 <span>Prenda Real</span>
               </div>
-              <h3 className="font-cutie text-lg sm:text-xl font-bold text-white drop-shadow-md leading-tight">
+              <h3 className="font-cutie text-base sm:text-lg font-bold text-white drop-shadow-sm leading-tight">
                 {currentSlide.title}
               </h3>
-              <p className="font-sans text-xs text-white/90 drop-shadow font-medium tracking-wide">
+              <p className="font-sans text-[11px] text-white/90 font-medium tracking-wide truncate">
                 {currentSlide.subtitle}
               </p>
             </div>
@@ -146,7 +142,7 @@ export default function PhotoCarousel() {
         <button
           onClick={prevSlide}
           aria-label="Foto anterior"
-          className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/90 border border-brand-charcoal text-brand-charcoal flex items-center justify-center opacity-85 hover:opacity-100 shadow-[0_2px_0_#1E1E1E] transition-all active:scale-95"
+          className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-white/90 backdrop-blur-sm border border-brand-charcoal/15 text-brand-charcoal flex items-center justify-center opacity-80 hover:opacity-100 shadow-xs transition-all"
         >
           <ChevronLeft className="w-4 h-4" />
         </button>
@@ -154,13 +150,13 @@ export default function PhotoCarousel() {
         <button
           onClick={nextSlide}
           aria-label="Siguiente foto"
-          className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/90 border border-brand-charcoal text-brand-charcoal flex items-center justify-center opacity-85 hover:opacity-100 shadow-[0_2px_0_#1E1E1E] transition-all active:scale-95"
+          className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-white/90 backdrop-blur-sm border border-brand-charcoal/15 text-brand-charcoal flex items-center justify-center opacity-80 hover:opacity-100 shadow-xs transition-all"
         >
           <ChevronRight className="w-4 h-4" />
         </button>
 
         {/* Navigation Dots */}
-        <div className="absolute top-3.5 right-3.5 z-20 flex items-center gap-1.5 bg-brand-charcoal/50 backdrop-blur-md py-1 px-2 rounded-full border border-white/30">
+        <div className="absolute top-3 right-3 z-20 flex items-center gap-1.5 bg-brand-charcoal/45 backdrop-blur-md py-1 px-2 rounded-full">
           {SLIDES.map((_, idx) => (
             <button
               key={idx}
@@ -169,10 +165,10 @@ export default function PhotoCarousel() {
                 setCurrentIndex(idx);
               }}
               aria-label={`Ir a foto ${idx + 1}`}
-              className={`h-2 rounded-full transition-all duration-300 ${
+              className={`h-1.5 rounded-full transition-all duration-300 ${
                 idx === currentIndex
-                  ? "w-5 bg-brand-pink border border-white"
-                  : "w-2 bg-white/60 hover:bg-white"
+                  ? "w-4 bg-brand-pink"
+                  : "w-1.5 bg-white/60 hover:bg-white"
               }`}
             />
           ))}

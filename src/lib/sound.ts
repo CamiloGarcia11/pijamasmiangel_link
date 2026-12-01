@@ -1,12 +1,23 @@
-// Lightweight Web Audio API synthesizer for silky click micro-feedback
+// Lightweight Web Audio API synthesizer for subtle click micro-feedback
 let audioCtx: AudioContext | null = null;
+let soundEnabled = true;
+
+export function isSoundEnabled(): boolean {
+  return soundEnabled;
+}
+
+export function toggleSound(): boolean {
+  soundEnabled = !soundEnabled;
+  return soundEnabled;
+}
 
 export function playTapSound() {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined" || !soundEnabled) return;
 
   try {
     const AudioContextClass =
-      window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
     if (!AudioContextClass) return;
 
     if (!audioCtx) {
@@ -21,12 +32,11 @@ export function playTapSound() {
     const gain = audioCtx.createGain();
 
     osc.type = "sine";
-    // Pleasant musical chime (F5 to A5 harmonic sweep)
     const now = audioCtx.currentTime;
     osc.frequency.setValueAtTime(698.46, now); // F5
     osc.frequency.exponentialRampToValueAtTime(880.0, now + 0.08); // A5
 
-    gain.gain.setValueAtTime(0.08, now);
+    gain.gain.setValueAtTime(0.06, now);
     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
 
     osc.connect(gain);

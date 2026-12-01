@@ -4,16 +4,15 @@ import React, { useState } from "react";
 import BackgroundWatermark from "@/components/BackgroundWatermark";
 import HeaderProfile from "@/components/HeaderProfile";
 import TickerBar from "@/components/TickerBar";
+import DesktopShowcase from "@/components/DesktopShowcase";
 import PhotoCarousel from "@/components/PhotoCarousel";
 import LinkCard, { LinkItem } from "@/components/LinkCard";
 import BrandFeatures from "@/components/BrandFeatures";
 import Footer from "@/components/Footer";
 import ShareModal from "@/components/ShareModal";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
-import { Star } from "lucide-react";
-import { motion } from "framer-motion";
 
-// Links ordered precisely according to the green numbers in Image 2:
+// Links ordered precisely:
 // 1. Atención por WhatsApp
 // 2. Canal VIP: Fotos y Videos
 // 3. Catálogo Mayorista
@@ -70,71 +69,59 @@ export default function Home() {
 
   return (
     <main className="relative min-h-screen min-h-[100dvh] bg-[#FDF0F4] overflow-x-hidden flex flex-col justify-between selection:bg-brand-charcoal selection:text-white">
-      {/* Background with watermark logo and ambient glows */}
+      {/* Background with watermark logo and subtle ambient glows */}
       <BackgroundWatermark />
 
-      <div className="relative z-10 w-full flex flex-col items-center">
-        {/* Profile Header */}
-        <div className="w-full max-w-md mx-auto">
-          <HeaderProfile onOpenShare={() => setShareOpen(true)} />
-        </div>
-
-        {/* Dynamic Continuous Luxury Ribbon Ticker */}
-        <div className="w-full my-3">
+      <div className="relative z-10 w-full flex flex-col items-center flex-1">
+        {/* Continuous Top Ticker Bar */}
+        <div className="w-full">
           <TickerBar />
         </div>
 
-        {/* Main Content Container: Spacious, Aesthetic & Airy */}
-        <div className="w-full max-w-md mx-auto px-5 py-6 flex flex-col gap-6">
-          {/* Aesthetic Auto-play Photo Carousel */}
-          <PhotoCarousel />
-
-          {/* Quick Notice Banner / Attention Grabber */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.1 }}
-            className="w-full rounded-2xl bg-white/80 backdrop-blur-sm border border-brand-charcoal/30 py-3.5 px-4 flex items-center justify-between shadow-[0_2px_0_#1E1E1E]"
-          >
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-2.5 w-2.5 relative">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500"></span>
-              </span>
-              <p className="text-[12px] font-sans font-bold uppercase tracking-wider text-brand-charcoal">
-                ¡Nueva Colección Sweet Dreams! 🎀
-              </p>
+        {/* Responsive Container: Dual-pane Desktop Layout & Focused Mobile View */}
+        <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            {/* Left Column: Desktop Hero Showcase (Visible on lg+ screens) */}
+            <div className="hidden lg:block lg:col-span-5 sticky top-6">
+              <DesktopShowcase />
             </div>
-            <div className="flex items-center gap-1 text-amber-500">
-              <Star className="w-3.5 h-3.5 fill-current" />
-              <Star className="w-3.5 h-3.5 fill-current" />
-              <Star className="w-3.5 h-3.5 fill-current" />
+
+            {/* Right Column (Mobile: Full Width / Desktop: Links Hub) */}
+            <div className="w-full lg:col-span-7 flex flex-col items-center">
+              {/* Profile Header */}
+              <div className="w-full max-w-md mx-auto">
+                <HeaderProfile onOpenShare={() => setShareOpen(true)} />
+              </div>
+
+              {/* Photo Carousel & Official Links List */}
+              <div className="w-full max-w-md mx-auto pt-2 flex flex-col gap-3">
+                <div className="mb-1.5">
+                  <PhotoCarousel />
+                </div>
+
+                {LINKS_DATA.map((link, idx) => (
+                  <LinkCard key={link.id} link={link} index={idx} />
+                ))}
+
+                {/* Fabric & Brand Features Accordion */}
+                <div className="pt-1.5">
+                  <BrandFeatures />
+                </div>
+              </div>
             </div>
-          </motion.div>
-
-          {/* Links List in the EXACT order: 1 WhatsApp -> 2 Canal VIP -> 3 Catálogo -> 4 TikTok */}
-          <div className="flex flex-col gap-7 sm:gap-8 pt-2">
-            {LINKS_DATA.map((link, idx) => (
-              <LinkCard key={link.id} link={link} index={idx} />
-            ))}
-          </div>
-
-          {/* Fabric & Brand Features Accordion */}
-          <div className="pt-2">
-            <BrandFeatures />
           </div>
         </div>
       </div>
 
-      {/* Footer */}
+      {/* Global Footer */}
       <div className="relative z-10 w-full mt-4">
         <Footer />
       </div>
 
-      {/* Floating WhatsApp Action for Quick Chat */}
+      {/* Floating Action WhatsApp Button */}
       <FloatingWhatsApp />
 
-      {/* Share & QR Code Modal */}
+      {/* Share Profile Modal */}
       <ShareModal isOpen={shareOpen} onClose={() => setShareOpen(false)} />
     </main>
   );
