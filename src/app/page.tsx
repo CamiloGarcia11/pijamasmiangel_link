@@ -44,7 +44,7 @@ const LINKS_DATA: LinkItem[] = [
     id: "catalogo-mayorista",
     title: "Catálogo Mayorista 💖",
     subtitle: "RIB PREMIUM • PRECIOS DIRECTOS DE FÁBRICA",
-    url: "https://canva.link/at1rbmr9inloqo5",
+    url: "https://canva.link/8ckhdaeo0xmw1tn",
     badge: "MÁS VISITADO 🔥",
     highlight: false,
     tags: ["Rib Premium", "Talla U", "S • M • L"],

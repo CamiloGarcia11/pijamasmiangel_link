@@ -21,7 +21,7 @@ Plataforma Linktree moderna, interactiva y de alta conversión desarrollada por 
 ---
 
 ## 🔗 Enlaces Configurados
-1. **Catálogo Mayorista 💖**: `https://canva.link/at1rbmr9inloqo5`
+1. **Catálogo Mayorista 💖**: `https://canva.link/8ckhdaeo0xmw1tn`
    - *Badges*: `RIB PREMIUM` • `TALLA U / S M L` • `MÁS VISITADO 🔥`
    - Animación de shimmer y confeti interactivo.
 2. **Canal VIP (Fotos y Videos 💖🫶🏻)**: `https://whatsapp.com/channel/0029VbBnOwm1NCrQWyXHHl2E`
